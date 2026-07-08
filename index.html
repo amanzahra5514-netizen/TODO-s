@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="./style-3.css">
+</head>
+
+<body>
+    <nav id="navbar">
+
+        <ul>
+            <li><a href="#todo-list" class="item">To Do List</a></li>
+
+            <li class="item">
+                <a href="#"> Home</a>
+            </li>
+            <li class="item">
+                <a href="#"> Profile</a>
+            </li>
+            <li class="item">
+                <a href="#"> Message</a>
+            </li>
+            <li class="item">
+                <a href="#"> Photos</a>
+            </li>
+            <li class="item">
+                <a href="#"> Settings</a>
+            </li>
+        </ul>
+    </nav>
+    <div class="container my-4">
+        <h2 class="text-center">TO-DOs List</h2>
+        <form>
+            <div class="form-group">
+                <label for="title">Title</label>
+                <br>
+                <input type="text" class="form-control" id="title" aria-describedby="emailHelp">
+                <small id="emailHelp" class="form-text text-muted"><br>Add an items to the list</small>
+
+            </div>
+            <div class="form-group">
+                <label for="description">Describtion</label>
+                <br>
+                <input type="form-control" class="form-control" rows="3"></textarea>
+            </div>
+            <button type="submit" id="Add" class="btn btn-primary">Add To list</button>
+        </form>
+        <div id="items" class="my-4">
+            <h2>Your items</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">SrNo</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Description</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">1</th>
+                        <td>Get some cofee </td>
+                        <td>You need cofee as you're a coder</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">2</th>
+                        <td>Work hard</td>
+                        <td>You have to work hard if you want to become a coder</td>
+
+                    </tr>
+                    <tr>
+                        <th scope="row">3</th>
+                        <td>Try again</td>
+                        <td>Work hard & try again until you succedd</td>
+
+                    </tr>
+                    <tr>
+                        <th scope="row">4</th>
+                        <td>4th semester</td>
+                        <td>In the comin 4th semeter you will learn DSA</td>
+
+                    </tr>
+                    <tr>
+                        <th scope="row">5</th>
+                        <td>7th semester</td>
+                        <td>In last sem you will learn machine learning</td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        let SrNo = 1;
+        const todoTable = document.getElementById('todo-table');
+        const todoForm = document.getElementById('todo-form');
+        todoForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const Title = document.getElementById('Title').value;
+            const Description = document.getElementById('Description').value;
+            if (Title && Description) {
+                const row = todoTable.insertRow(-1);
+                const cell1 = row.insertCell(0);
+                const cell2 = row.insertCell(1);
+                const cell3 = row.insertCell(2);
+                cell1.innerHTML = SrNo;
+                cell1.innerHTML = Title;
+                cell1.innerHTML = Description;
+                SrNo++;
+                document.getElementById('Title').value = '';
+                document.getElementById('Description').value = '';
+            }
+        });
+    </script>
+</body>
+
+</html>
